@@ -1,6 +1,6 @@
 # 팀원이 새 "Cycle AI Coach.md"를 주면:
 #   1) app 폴더의 "Cycle AI Coach.md"를 새 파일로 덮어쓰고
-#   2) 이 스크립트를 실행하면 app/index.html, app/chuncheon_base.json 이 새로 만들어집니다.
+#   2) 이 스크립트를 실행하면 app/index.html, app/chuncheon_base.json, app/presets.json 이 새로 만들어집니다.
 # 실행:  powershell -ExecutionPolicy Bypass -File .\update-app.ps1
 
 $ErrorActionPreference = 'Stop'
@@ -9,7 +9,7 @@ $md  = [IO.File]::ReadAllText((Join-Path $dir 'Cycle AI Coach.md'), [Text.UTF8En
 $sha = [Security.Cryptography.SHA256]::Create()
 $fence = '`' * 5
 
-foreach ($name in 'index.html', 'chuncheon_base.json') {
+foreach ($name in 'index.html', 'chuncheon_base.json', 'presets.json') {
     $n   = [regex]::Escape($name)
     $pat = "<!-- FILE: $n BEGIN -->\r?\n$fence[a-z]*\r?\n(.*?)\r?\n$fence\r?\n<!-- FILE: $n END -->"
     $m   = [regex]::Match($md, $pat, 'Singleline')
